@@ -1,5 +1,6 @@
 #include <iostream>
 #include <iomanip>
+#include <cstdlib>
 using namespace std;
 
 void fcfs() {
@@ -61,10 +62,13 @@ void fifo() {
 
 int main() {
     int choice;
-    cout << "1. FCFS\n2. FIFO\nChoice: ";
-    cin >> choice;
-    if (choice == 1) fcfs();
-    else if (choice == 2) fifo();
-    else cout << "Wrong choice\n";
+    while (true) {
+        cout << "\n1. FCFS\n2. FIFO\n3. Exit\nChoice: ";
+        if (!(cin >> choice)) break;
+        if (choice == 1) fcfs();
+        else if (choice == 2) fifo();
+        else if (choice == 3) exit(0);
+        else cout << "Wrong choice\n";
+    }
     return 0;
 }
